@@ -1,0 +1,262 @@
+PySpark Environment Prerequisites
+
+1. Python 3.12.1
+2. Apache Spark 4.0.3
+3. Scala 2.13.16
+4. Java JDK 21.0.11 (Java HotSpot 64-Bit Server VM)
+5. PySpark 4.0.3
+6. Hadoop 3.4.1
+7. Hadoop Windows Native Binaries (winutils.exe and hadoop.dll)
+8. VS Code
+9. Python Extension for VS Code
+
+
+Environment Variables Configuration
+
+1. Open Windows Search and type "Environment Variables".
+2. Click "Edit the system environment variables".
+3. Click the "Environment Variables" button.
+4. Under "User variables", click "New".
+
+5. Create the following variable:
+
+   Variable Name  : PYSPARK_PYTHON
+   Variable Value : C:\Python312\python.exe
+
+6. Click "New" again and create:
+
+   Variable Name  : PYSPARK_DRIVER_PYTHON
+   Variable Value : C:\Python312\python.exe
+
+7. Create the Hadoop environment variable:
+
+   Variable Name  : HADOOP_HOME
+   Variable Value : D:\hadoop-3.4.1
+
+8. Create or verify the Spark environment variable:
+
+   Variable Name  : SPARK_HOME
+   Variable Value : C:\spark
+
+9. Configure the Java environment variable:
+
+   Variable Name  : JAVA_HOME
+   Variable Value : C:\Program Files\Java\jdk-21.0.11
+
+10. Under the Path environment variable, add:
+
+    C:\Python312
+    C:\spark\bin
+    D:\hadoop-3.4.1\bin
+    C:\Program Files\Java\jdk-21.0.11\bin
+
+11. Remove outdated Hadoop PATH entries, such as:
+
+    C:\hadoop\bin
+
+12. Click OK to save the changes.
+13. Close and reopen VS Code or Command Prompt.
+
+
+Hadoop 3.4.1 Installation and Configuration
+
+1. Download Apache Hadoop 3.4.1.
+
+   File Name: hadoop-3.4.1.tar.gz
+
+2. Extract the downloaded archive using 7-Zip or WinRAR.
+
+3. Copy the extracted Hadoop files into:
+
+   D:\hadoop-3.4.1
+
+4. Download compatible Hadoop 3.4.1 Windows native binaries.
+
+   Required Files:
+
+   winutils.exe
+   hadoop.dll
+
+5. Copy both files into:
+
+   D:\hadoop-3.4.1\bin
+
+6. Verify that the files exist:
+
+   dir D:\hadoop-3.4.1\bin\winutils.exe
+   dir D:\hadoop-3.4.1\bin\hadoop.dll
+
+
+Hadoop Java Configuration
+
+1. Open the following configuration file:
+
+   D:\hadoop-3.4.1\etc\hadoop\hadoop-env.cmd
+
+2. Locate the existing Java configuration:
+
+   @rem The java implementation to use. Required.
+   set JAVA_HOME=%JAVA_HOME%
+
+3. Replace it with:
+
+   @rem The java implementation to use. Required.
+   set JAVA_HOME=C:\PROGRA~1\Java\jdk-21.0.11
+
+4. The short path C:\PROGRA~1 avoids issues caused
+   by spaces in the Program Files directory.
+
+5. Save the configuration file.
+
+
+Hadoop Username Configuration
+
+1. Open:
+
+   D:\hadoop-3.4.1\etc\hadoop\hadoop-env.cmd
+
+2. Locate:
+
+   set HADOOP_IDENT_STRING=%USERNAME%
+
+3. Replace it with:
+
+   set HADOOP_IDENT_STRING=Hamza
+
+4. If the variable does not exist, add it at the
+   end of the configuration file.
+
+5. This prevents Hadoop from incorrectly handling
+   spaces in the Windows username.
+
+6. Save the file and restart Command Prompt.
+
+
+Verification
+
+1. Verify PySpark Python Configuration
+
+   Run:
+
+   echo %PYSPARK_PYTHON%
+   echo %PYSPARK_DRIVER_PYTHON%
+
+   Expected Output:
+
+   C:\Python312\python.exe
+   C:\Python312\python.exe
+
+
+2. Verify PySpark Installation
+
+   Run:
+
+   C:\Python312\python.exe -m pip show pyspark
+
+   Expected Output:
+
+   Name: pyspark
+   Version: 4.0.3
+
+
+3. Verify Spark Installation
+
+   Run:
+
+   spark-submit --version
+
+   Expected Versions:
+
+   Spark 4.0.3
+   Scala 2.13.16
+   Java 21.0.11
+
+
+4. Verify Hadoop Installation
+
+   Run:
+
+   hadoop version
+
+   Expected Output:
+
+   Hadoop 3.4.1
+
+
+5. Verify Hadoop Environment Variables
+
+   Run:
+
+   echo %HADOOP_HOME%
+
+   Expected Output:
+
+   D:\hadoop-3.4.1
+
+
+6. Verify Hadoop Windows Native Binaries
+
+   Run:
+
+   where winutils
+
+   Expected Output:
+
+   D:\hadoop-3.4.1\bin\winutils.exe
+
+   Run:
+
+   dir D:\hadoop-3.4.1\bin\*.dll
+
+   Verify that hadoop.dll is present.
+
+
+7. Verify Java Installation
+
+   Run:
+
+   java -version
+
+   Expected Version:
+
+   Java 21.0.11
+
+
+8. Verify PySpark RDD File Writing
+
+   Run the following Python code:
+
+   from pyspark import SparkContext
+
+   sc = SparkContext("local", "PySparkRDDOperations")
+
+   rdd = sc.parallelize([1, 2, 3, 4])
+
+   rdd.saveAsTextFile(
+       r"D:\Hamza\PREPZEE - AWS DE\PySpark_RDD_Operations\output"
+   )
+
+   sc.stop()
+
+   Expected Files:
+
+   part-00000
+   _SUCCESS
+   .part-00000.crc
+   ._SUCCESS.crc
+
+   Note:
+   The output directory must not already exist.
+   The .crc files are Hadoop checksum files.
+
+
+Final Environment Configuration
+
+Python       : 3.12.1
+Apache Spark : 4.0.3
+PySpark      : 4.0.3
+Scala        : 2.13.16
+Java JDK     : 21.0.11
+Hadoop       : 3.4.1
+HADOOP_HOME  : D:\hadoop-3.4.1
+SPARK_HOME   : C:\spark
